@@ -1,22 +1,24 @@
 /* Tokens de design: a identidade visual do CEN num lugar só.
-   A logo é preto e branco (caveira pirata, letras grossas). Daí vem a base: breu e osso.
-   Os acentos vêm do mar e das bandeiras de sinalização naval:
-   vermelho-sinal (bandeira "B") e amarelo-latão (metais de bordo).
+   A logo é preto e branco (caveira pirata, letras grossas): essa é a base.
+   A única cor é o azul do mar, da superfície ao fundo (Engenharia Naval e Oceânica).
    Para mudar a cara do site inteiro, mude só este arquivo. */
 :root {
-  --breu: #0b0c0e;          /* preto da logo: cabeçalho, texto forte, bordas */
-  --breu-suave: #4b4f57;    /* texto secundário */
-  --osso: #f3efe6;          /* fundo da página (branco "osso", mais quente que #fff) */
+  --breu: #0a0c10;          /* preto da logo: cabeçalho, texto forte, bordas */
+  --breu-suave: #47515d;    /* texto secundário */
+  --espuma: #f5f9fc;        /* fundo da página e texto sobre fundo escuro */
   --papel: #ffffff;         /* cartões */
-  --linha: #d9d3c6;         /* divisões leves */
-  --mar: #12324f;           /* azul-marinho profundo: faixas e ações secundárias */
+  --linha: #cfdae5;         /* divisões leves */
+  --passado: #6f7a86;       /* itens que já aconteceram */
+
+  /* Azuis, do mais claro ao mais fundo */
+  --ceu-claro: #e3f2fd;
   --mar-claro: #dfe8f1;
-  --sinal: #c8102e;         /* vermelho de bandeira de sinalização: ações e links */
-  --sinal-forte: #9c0c23;
-  --sinal-claro: #fbe1e5;
-  --latao: #d4a72c;         /* amarelo-latão: destaques, "hoje" */
-  --latao-claro: #f7ecc8;
-  --passado: #9a968c;       /* itens que já aconteceram */
+  --ceu: #7cc4f5;           /* destaques sobre o preto, "hoje" */
+  --superficie: #1470bf;    /* água logo abaixo da linha d'água */
+  --azul: #0f5ea8;          /* ações e links */
+  --azul-forte: #0a4580;    /* ações ao passar o mouse */
+  --mar: #0b3763;
+  --abismo: #072442;        /* água mais funda */
 
   /* Títulos em Bowlby One (grossa como a letra da logo), texto em Nunito. */
   --fonte: "Nunito", system-ui, sans-serif;

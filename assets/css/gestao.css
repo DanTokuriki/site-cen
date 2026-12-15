@@ -1,0 +1,46 @@
+/* Página da gestão. O disco do topo vira branco com a logo da gestão
+   (as pinceladas são azul-escuras e sumiriam no preto). */
+.abertura--gestao .container::after { background: #fff url("../img/logo-stella-maris.png") center / 68% no-repeat; border-color: var(--ceu); }
+
+.gestao__intro { display: grid; gap: 24px; align-items: center; }
+.gestao__intro img { width: min(60vw, 260px); height: auto; margin: 0 auto; }
+.gestao__intro h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+.gestao__intro p { font-size: 1.15rem; max-width: 60ch; }
+
+.gestao__bloco { display: grid; gap: 20px; margin-top: var(--bloco); }
+.gestao__bloco h2 { text-wrap: balance; }
+
+.gestao__carometro { margin-top: var(--bloco); }
+.carometro { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 32px 16px; }
+.carometro li { text-align: center; }
+.carometro__foto { display: grid; place-items: center; width: 100%; max-width: 168px; height: auto; aspect-ratio: 1; object-fit: cover; margin: 0 auto 12px; border: 4px solid var(--breu); border-radius: 50%; background: var(--azul); color: var(--espuma); font: 400 2.6rem/1 var(--fonte-titulo); }
+.carometro h3 { margin: 0; }
+.carometro p { margin: 0; line-height: 1.35; font-weight: 700; }
+.carometro p.muted { margin-top: 6px; font-size: .95rem; font-weight: 400; }
+
+.equipe { margin: 0; border-top: var(--borda); }
+.equipe > div { padding: 14px 0; border-bottom: 1.5px solid var(--linha); }
+.equipe dt { font-weight: 800; color: var(--azul); }
+.equipe dd { margin: 0; font-size: 1.1rem; display: flex; align-items: baseline; }
+.equipe__apelido { color: var(--breu-suave); }
+.equipe__funcao { flex: none; width: 5em; color: var(--breu-suave); font-size: .95rem; }
+
+.destaques { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.destaques li { background: var(--papel); border: var(--borda); border-radius: var(--raio); padding: 20px; }
+.destaques__quando { font-weight: 800; color: var(--azul); }
+.destaques h3 { margin: 4px 0 8px; }
+.destaques p { margin: 0; }
+
+.gestao__texto { max-width: 62ch; }
+.gestao__texto h3 { margin-bottom: 4px; }
+
+@media (min-width: 861px) {
+  .carometro { grid-template-columns: repeat(5, 1fr); gap: 40px 24px; }
+  .gestao__intro { grid-template-columns: 1fr 2fr; gap: 48px; }
+  .gestao__intro img { width: 100%; max-width: 300px; margin: 0; }
+  .gestao__bloco { grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+  .equipe > div { display: grid; grid-template-columns: 1fr 1.5fr; column-gap: 24px; }
+  .equipe dt { grid-row: 1 / span 4; } /* cargo em duas linhas não afasta os nomes */
+  .equipe dd { grid-column: 2; }
+  .destaques { grid-template-columns: 1fr 1fr; }
+}

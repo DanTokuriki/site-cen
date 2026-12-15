@@ -3,7 +3,7 @@
 
 export const site = {
   sigla: "CEN",
-  nome: "Centro Acadêmico da Engenharia Naval",
+  nome: "Centro Acadêmico da Engenharia Naval e Oceânica",
   instituicao: "Escola Politécnica da USP",
 
   // Link da pasta compartilhada da Naval no Google Drive.
@@ -19,14 +19,16 @@ export const site = {
     eventos: { id: "1XpZrb60GKV9vTQNPPsmI_rd_51Xgh9oZNm1oUa9kvNY", aba: "" },
   },
 
-  // Formulário da CCO (aparece num cartão da página inicial e no rodapé).
+  // Formulários do Google.
   forms: {
-    cco: "https://forms.gle/VsF2szpZvXbdxQ4r9",
+    cco: "https://forms.gle/VsF2szpZvXbdxQ4r9", // Comissão Contra Opressão (box da página inicial e menu)
+    material: "", // contribuir com material para o Drive (página do Drive). Com "", o texto aparece sem link.
   },
 
   contato: {
+    linktree: "https://linktr.ee/CENPOLIUSP", // botão no rodapé
     email: "",          // ex.: "cen@usp.br"
-    instagram: "",      // só o usuário, sem @. ex.: "cen.usp"
+    instagram: "cenpoliusp",      // só o usuário, sem @. ex.: "cen.usp"
     whatsapp: "",       // número com DDI e DDD, só dígitos. ex.: "5511999999999" (usado nos pedidos da loja)
   },
 
@@ -34,8 +36,9 @@ export const site = {
   menu: [
     { rotulo: "Início", caminho: "" },
     { rotulo: "Eventos", caminho: "eventos/" },
-    { rotulo: "Provas", caminho: "provas/" },
+    { rotulo: "Avaliações", caminho: "provas/" },
     { rotulo: "Produtos", caminho: "produtos/" },
     { rotulo: "Drive", caminho: "drive/" },
+    { rotulo: "Gestão", caminho: "gestao/" },
   ],
 };

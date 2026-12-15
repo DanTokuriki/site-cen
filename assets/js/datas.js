@@ -50,7 +50,10 @@ export const diaSemana = (data) => SEMANA[data.getDay()];
 // (cada uma tem uma cor em componentes.css, nas regras .etiqueta--*).
 // Devolva null para não mostrar etiqueta.
 export function situacao(dias) {
-  // TODO(human): decidir as faixas e os textos das etiquetas.
   if (dias < 0) return { texto: "já foi", classe: "passado" };
-  return null;
+  if (dias === 0) return { texto: "hoje", classe: "hoje" };
+  if (dias === 1) return { texto: "amanhã", classe: "breve" };
+  if (dias <= 7) return { texto: `em ${dias} dias`, classe: "breve" };
+  if (dias <= 30) return { texto: `em ${dias} dias`, classe: "futuro" };
+  return null; // mais de um mês: a data já basta
 }

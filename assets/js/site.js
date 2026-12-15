@@ -7,6 +7,7 @@ import rodape from "./componentes/rodape.js";
 import agenda from "./componentes/agenda.js";
 import vitrine from "./componentes/vitrine.js";
 import drive from "./componentes/drive.js";
+import gestao from "./componentes/gestao.js";
 import linkForms from "./componentes/link-forms.js";
 
 // Raiz do site calculada a partir deste arquivo (assets/js/site.js):
@@ -14,7 +15,7 @@ import linkForms from "./componentes/link-forms.js";
 export const RAIZ = new URL("../../", import.meta.url);
 export const url = (caminho) => (/^[a-z]+:/i.test(caminho) ? caminho : new URL(caminho, RAIZ).href);
 
-const componentes = { cabecalho, rodape, agenda, vitrine, drive, "link-forms": linkForms };
+const componentes = { cabecalho, rodape, agenda, vitrine, drive, gestao, "link-forms": linkForms };
 
 for (const el of document.querySelectorAll("[data-componente]")) {
   const montar = componentes[el.dataset.componente];

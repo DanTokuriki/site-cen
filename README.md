@@ -6,24 +6,29 @@ HTML + CSS + JavaScript puro, **sem etapa de build**. O que está no repositóri
 ## Estrutura
 
 ```
-index.html              página inicial (cartões + próximos eventos)
+index.html              página inicial (abertura, Sobre o CEN e um box por aba)
 eventos/index.html      Calendário de eventos
-provas/index.html       Calendário de provas
+provas/index.html       Calendário de avaliações
 produtos/index.html     Produtos
 drive/index.html        Link para o Drive da Naval
+gestao/index.html       Gestão atual: carômetro, equipe, missão e valores
 assets/
   css/tokens.css        CORES E FONTES (identidade visual: mude aqui)
   css/base.css          reset e tipografia
-  css/componentes.css   cabeçalho, cartões, agenda, vitrine, rodapé
+  css/componentes.css   cabeçalho, menu, agenda, produtos, rodapé
+  css/inicio.css        só da página inicial
+  css/gestao.css        só da página Gestão
   img/logo-cen.png      logo
-  js/config.js          nome, link do Drive, contatos, menu
+  js/config.js          nome, menu, contatos, links do Drive, dos forms e da planilha
   js/site.js            monta os componentes de cada página
   js/datas.js           funções de data (etiquetas "hoje", "amanhã"...)
   js/componentes/       um arquivo por componente
   js/dados/             >>> O QUE A GESTÃO EDITA NO DIA A DIA <<<
-    eventos.js
-    provas.js
-    produtos.js
+    eventos.js          lê a planilha do Google (os eventos são editados lá)
+    materias.js         matérias de cada semestre (alimenta os filtros das avaliações)
+    provas.js           datas das avaliações
+    produtos.js         produtos, fotos e medidas
+    gestao.js           pessoas, cargos e textos da gestão
 ```
 
 Cada página HTML só tem marcações como `<div data-componente="agenda" data-fonte="provas">`.
@@ -44,10 +49,11 @@ Acesse http://localhost:8000. Para parar o servidor, use Ctrl+C.
 
 ### 2. Personalizar
 
-1. **`assets/js/config.js`**: cole o link do Drive e preencha e-mail, Instagram e WhatsApp.
-2. **`assets/js/dados/*.js`**: troque os exemplos por eventos, provas e produtos reais.
-3. **Fotos dos produtos**: salve em `assets/img/produtos/` (quadradas, 1000 × 1000 px) e aponte no campo `foto`.
-4. **Cores**: tudo fica em `assets/css/tokens.css`.
+1. **`assets/js/config.js`**: links do Drive, dos formulários e da planilha, Instagram e WhatsApp.
+2. **Eventos**: preencha uma linha na planilha do Google. As colunas estão explicadas em `assets/js/dados/eventos.js`.
+3. **Matérias, avaliações, produtos e gestão**: edite os arquivos de `assets/js/dados/`. Cada um começa com as instruções.
+4. **Fotos**: produtos em `assets/img/produtos/` (quadradas, 1000 × 1000 px) e pessoas em `assets/img/gestao/` (quadradas, 600 × 600 px).
+5. **Cores**: tudo fica em `assets/css/tokens.css`.
 
 ### 3. Criar o repositório no GitHub
 
@@ -76,11 +82,11 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos exatamente como estão.
 
 ### 5. Atualizar o site depois
 
-Edite o arquivo, por exemplo `assets/js/dados/eventos.js`, e rode:
+Edite o arquivo, por exemplo `assets/js/dados/provas.js`, e rode:
 
 ```sh
 git add .
-git commit -m "Adiciona evento X"
+git commit -m "Adiciona a P1 de X"
 git push
 ```
 

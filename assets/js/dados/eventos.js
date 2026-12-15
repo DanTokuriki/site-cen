@@ -5,7 +5,8 @@
 //   Data       28/11/2026 ou 2026-11-28 (obrigatória)
 //   Título     nome do evento (obrigatório)
 //   Hora       texto livre, ex.: "18h", "14h–17h"
-//   Tipo       vira filtro na página, ex.: "Festa", "Palestra"
+//   Tipo       usado no filtro da página: "Acadêmico", "Integração" ou "Festa"
+//              (a lista de opções fica em componentes/agenda.js)
 //   Local
 //   Descrição  (coluna opcional; pode ser criada na planilha)
 //   Link       (coluna opcional)

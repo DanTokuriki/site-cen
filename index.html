@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CEN · Engenharia Naval USP</title>
-  <meta name="description" content="Centro acadêmico da Engenharia Naval da Poli-USP: eventos, provas, produtos e o Drive da Naval.">
+  <meta name="description" content="Centro acadêmico da Engenharia Naval e Oceânica da Poli-USP: eventos, avaliações, produtos e o Drive da Naval.">
   <meta name="theme-color" content="#0b0c0e">
   <link rel="icon" href="assets/img/logo-cen.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,62 +13,71 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/componentes.css">
+  <link rel="stylesheet" href="assets/css/inicio.css">
   <script type="module" src="assets/js/site.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <div data-componente="cabecalho"></div>
 
-  <section class="abertura">
-    <div class="container abertura__grade">
-      <div>
-        <span class="abertura__selo">Poli-USP · Engenharia Naval e Oceânica</span>
-        <h1>Todos a bordo.</h1>
-        <p>O centro acadêmico da Naval: festas, provas, produtos e todo o material do curso num lugar só.</p>
-        <a class="botao botao--claro" href="eventos/">Ver próximos eventos</a>
+  <section class="casco">
+    <div class="container casco__grade">
+      <div class="casco__titulo">
+        <h1>Centro Acadêmico da Engenharia Naval e Oceânica</h1>
       </div>
-      <img class="abertura__logo" src="assets/img/logo-cen.png" alt="Logo do CEN: caveira pirata com tapa-olho e os dizeres Naval USP CEN" width="280" height="280">
+      <div class="casco__disco">
+        <img src="assets/img/logo-cen.png" alt="Logo do CEN: caveira pirata com tapa-olho e os dizeres Naval USP CEN" width="640" height="640">
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
+    <div class="container sobre__grade">
+      <h2 id="titulo-sobre">Sobre o CEN</h2>
+      <div class="sobre__texto">
+        <!-- Um <p> por parágrafo. A confirmar com a gestão: o ano de fundação (1959). -->
+        <p>O CEN é o centro acadêmico de quem estuda Engenharia Naval e Oceânica na Poli-USP. Nasceu em 1959, criado pelos primeiros alunos do curso, que havia começado poucos anos antes, em parceria com a Marinha, como o primeiro de Engenharia Naval do Brasil.</p>
+        <p>De lá para cá, a gestão muda todo ano, mas o trabalho continua: representar os estudantes diante do departamento e da Poli, organizar eventos acadêmicos, festas e integrações, e manter o Drive com material de todos os semestres.</p>
+        <p>Quem toca tudo isso são os próprios alunos. Se você é da Naval, o CEN é seu: apareça, dê ideias e venha construir com a gente.</p>
+      </div>
     </div>
   </section>
 
   <main id="conteudo" class="container secao">
-    <div class="cartoes">
-      <a class="cartao" href="eventos/">
-        <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v16M5 12l7-9 7 9z"/><path d="M3 19c3 2 6 2 9 0s6-2 9 0"/></svg></span>
-        <h3>Eventos</h3>
-        <p>Festas, palestras, visitas técnicas e esportes.</p>
-        <span class="cartao__seta">Calendário →</span>
-      </a>
-      <a class="cartao" href="provas/">
-        <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3"/></svg></span>
-        <h3>Provas</h3>
-        <p>P1, P2, PSub e entregas, filtradas por semestre.</p>
-        <span class="cartao__seta">Calendário →</span>
-      </a>
-      <a class="cartao" href="produtos/">
-        <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2 3-4 3S9 5 8 3z"/></svg></span>
-        <h3>Produtos</h3>
-        <p>Camisetas, moletons e o resto do enxoval pirata.</p>
-        <span class="cartao__seta">Loja →</span>
-      </a>
-      <a class="cartao" href="drive/">
-        <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></span>
-        <h3>Drive da Naval</h3>
-        <p>Provas antigas, listas, resumos e apostilas.</p>
-        <span class="cartao__seta">Abrir →</span>
-      </a>
-      <a class="cartao" data-componente="link-forms" data-chave="cco">
-        <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
-        <h3>Forms da CCO</h3>
-        <p>Formulário da CCO da Naval.</p>
-        <span class="cartao__seta">Responder ↗</span>
-      </a>
-    </div>
-
-    <section class="faixa-proximos" aria-labelledby="titulo-proximos">
-      <h2 id="titulo-proximos">Próximos na agenda</h2>
-      <div data-componente="agenda" data-fonte="eventos" data-limite="3"></div>
-    </section>
+    <nav aria-label="Seções do site">
+      <ul class="boxes">
+        <li><a class="box" href="eventos/">
+          <svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0a0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M46 18v44H20z"/><path fill="#7cc4f5" d="M54 26v36h24z"/><path d="M50 10v54"/><path fill="#1470bf" d="M50 10h16l-5 5 5 5H50z"/><path fill="#1470bf" d="M12 66h72l-9 16H22z"/><path d="M8 88q8-6 16 0t16 0 16 0 16 0 16 0"/></svg>
+          <strong>Eventos</strong>
+          <span>Festas, palestras, visitas técnicas e esportes</span>
+        </a></li>
+        <li><a class="box" href="provas/">
+          <svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0a0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="36" fill="#fff"/><path fill="#1470bf" d="M37 14a36 36 0 0122 0l-5 19a17 17 0 00-12 0zM37 82a36 36 0 0022 0l-5-19a17 17 0 01-12 0zM14 37a36 36 0 000 22l19-5a17 17 0 010-12zM82 37a36 36 0 010 22l-19-5a17 17 0 000-12z"/><circle cx="48" cy="48" r="16" fill="#7cc4f5"/><path d="M41 49l5 5 9-11"/></svg>
+          <strong>Avaliações</strong>
+          <span>P1, P2, PSub e entregas, por semestre</span>
+        </a></li>
+        <li><a class="box" href="produtos/">
+          <svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0a0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M34 16L12 28l8 20 10-5v39h36V43l10 5 8-20-22-12c-3 8-8 11-14 11s-11-3-14-11z"/><path stroke="#1470bf" stroke-width="6" stroke-linecap="butt" d="M32 46h32M32 58h32M32 70h32"/><path d="M30 43v39h36V43"/></svg>
+          <strong>Produtos</strong>
+          <span>Camisetas, moletons e o resto do enxoval pirata</span>
+        </a></li>
+        <li><a class="box" href="drive/">
+          <svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0a0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#1470bf" d="M12 44V36a18 18 0 0118-18h36a18 18 0 0118 18v8z"/><path fill="#7cc4f5" d="M12 44h72v36H12z"/><path fill="#0b3763" d="M24 19h10v61H24zM62 19h10v61H62z"/><path d="M12 44h72"/><rect x="40" y="37" width="16" height="18" rx="4" fill="#fff"/><path d="M48 44v4"/></svg>
+          <strong>Drive da Naval</strong>
+          <span>Provas antigas, listas, resumos e apostilas</span>
+        </a></li>
+        <li><a class="box" href="gestao/">
+          <svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0a0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="11" d="M48 6V90" transform="rotate(0 48 48)"/><path stroke-width="11" d="M48 6V90" transform="rotate(45 48 48)"/><path stroke-width="11" d="M48 6V90" transform="rotate(90 48 48)"/><path stroke-width="11" d="M48 6V90" transform="rotate(135 48 48)"/><path stroke="#7cc4f5" stroke-width="4" d="M48 6V90" transform="rotate(0 48 48)"/><path stroke="#7cc4f5" stroke-width="4" d="M48 6V90" transform="rotate(45 48 48)"/><path stroke="#7cc4f5" stroke-width="4" d="M48 6V90" transform="rotate(90 48 48)"/><path stroke="#7cc4f5" stroke-width="4" d="M48 6V90" transform="rotate(135 48 48)"/><circle cx="48" cy="48" r="25" stroke-width="15"/><circle cx="48" cy="48" r="25" stroke="#1470bf" stroke-width="7"/><circle cx="48" cy="48" r="9" fill="#fff"/></svg>
+          <strong>Gestão</strong>
+          <span>Quem faz a Stella Maris 2027 e os planos para o ano</span>
+        </a></li>
+        <li><a class="box" data-componente="link-forms" data-chave="cco">
+          <svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0a0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#7cc4f5" stroke="none" d="M38 27L8 16v22zM58 27l30-11v22z"/><path fill="#1470bf" d="M36 20a12 10 0 0124 0z"/><path d="M48 10V6"/><path fill="#fff" d="M38 20h20v14H38z"/><path d="M48 20v14"/><path fill="#fff" d="M37 38h22l6 46H31z"/><path fill="#1470bf" d="M35.400 50h25.200l1.800 14H33.600z"/><path d="M32 36h32M20 86h56"/></svg>
+          <strong>Forms da CCO</strong>
+          <span>Comissão Contra Opressão: denúncias e acolhimento</span>
+        </a></li>
+      </ul>
+    </nav>
   </main>
 
   <div data-componente="rodape"></div>
