@@ -1,37 +1,78 @@
-// Agenda: lista itens com data, agrupados por mês, com filtros em chips.
+// Agenda: lista itens com data, agrupados por mês, com filtros
+// e a caixinha "Mostrar o que já passou".
 // Usada em duas páginas:
 //   <div data-componente="agenda" data-fonte="eventos"></div>   (Calendário de eventos)
-//   <div data-componente="agenda" data-fonte="provas"></div>    (Calendário de provas)
-//   data-limite="3" mostra só os próximos N itens, sem filtros (usado na página inicial).
+//   <div data-componente="agenda" data-fonte="provas"></div>    (Calendário de avaliações)
 
 import { carregarEventos } from "../dados/eventos.js";
 import { provas } from "../dados/provas.js";
+import { materias } from "../dados/materias.js";
+import { normalizar } from "../planilha.js";
+import { escapar } from "../texto.js";
 import { lerData, diasAte, nomeMes, diaSemana, situacao } from "../datas.js";
 
+// Matérias de um semestre ("1" a "10"); sem semestre, as de todos.
+const materiasDe = (semestre) =>
+  Object.entries(materias)
+    .filter(([s]) => !semestre || s === semestre)
+    .flatMap(([s, lista]) => lista.map((m) => ({ ...m, semestre: s })));
+const mesmaSigla = (a, b) => normalizar(a) === normalizar(b);
+const nomeMateria = (sigla) => materiasDe().find((m) => mesmaSigla(m.sigla, sigla))?.nome;
+
 // Cada fonte diz de onde vêm os itens (carregar), como filtrar e como escrever cada item.
+// Cada filtro vira uma lista suspensa:
+//   opcoes(escolhas): as opções { valor, texto, grupo? }. `escolhas` traz o valor dos filtros
+//                     anteriores, para uma lista depender da outra (semestre → matéria).
+//   passa(item, valor): se o item aparece quando `valor` está escolhido.
 // `carregar` é sempre assíncrona: eventos vêm da planilha (internet); provas ainda vêm do
 // arquivo, mas embrulhadas numa função async para a agenda tratar as duas fontes igual.
 const FONTES = {
   eventos: {
     carregar: carregarEventos,
     // Texto da planilha é digitado por pessoas: sempre escapar antes de virar HTML.
-    filtro: (e) => e.tipo || "Outros",
+    // Para criar um tipo novo, acrescente aqui e use o mesmo nome na planilha.
+    // Evento sem tipo, ou com tipo fora da lista, só aparece em "Todos os tipos".
+    filtros: [{
+      rotulo: "Tipo de evento",
+      todos: "Todos os tipos",
+      opcoes: () => ["Acadêmico", "Integração", "Festa"].map((t) => ({ valor: t, texto: t })),
+      // normalizar: "festa", "Festa" e "FESTA " na planilha contam como o mesmo tipo.
+      passa: (e, tipo) => normalizar(e.tipo || "") === normalizar(tipo),
+    }],
     titulo: (e) => escapar(e.titulo),
     meta: (e) => escapar([e.hora, e.local].filter(Boolean).join(" · ")),
     vazio: "Nenhum evento marcado por enquanto. Fique de olho no Instagram!",
+    vazioFiltro: "Nenhum evento deste tipo por enquanto.",
   },
   provas: {
     carregar: async () => provas,
-    filtro: (p) => `${p.semestre}º semestre`,
-    titulo: (p) => `<span class="agenda__sigla">${p.sigla}</span> ${p.avaliacao} · ${p.disciplina}`,
-    meta: (p) => [p.hora, p.sala].filter(Boolean).join(" · "),
-    vazio: "Nenhuma prova cadastrada para este filtro.",
+    filtros: [
+      {
+        rotulo: "Semestre",
+        todos: "Todos os semestres",
+        opcoes: () => Object.keys(materias).map((s) => ({ valor: s, texto: `${s}º semestre` })),
+        passa: (p, semestre) => materiasDe(semestre).some((m) => mesmaSigla(m.sigla, p.sigla)),
+      },
+      {
+        rotulo: "Matéria",
+        todos: "Todas as matérias",
+        opcoes: ([semestre]) => materiasDe(semestre).map((m) => ({
+          valor: m.sigla,
+          texto: `${m.sigla} · ${m.nome}`,
+          grupo: semestre ? "" : `${m.semestre}º semestre`,
+        })),
+        passa: (p, sigla) => mesmaSigla(p.sigla, sigla),
+      },
+    ],
+    titulo: (p) => `<span class="agenda__sigla">${escapar(p.sigla)}</span> ${escapar([p.avaliacao, nomeMateria(p.sigla)].filter(Boolean).join(" · "))}`,
+    meta: (p) => escapar([p.hora, p.sala].filter(Boolean).join(" · ")),
+    vazio: "Nenhuma avaliação marcada daqui para a frente.",
+    vazioFiltro: "Nenhuma avaliação encontrada com esses filtros.",
+    semDados: "As datas das avaliações ainda não foram cadastradas. Volte em breve.",
   },
 };
 
-const escapar = (t = "") => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-
-export default async function agenda(el, { fonte = "eventos", limite }) {
+export default async function agenda(el, { fonte = "eventos" }) {
   const cfg = FONTES[fonte];
 
   // Os dados podem demorar ou falhar: mostramos "carregando" e, se der errado, um aviso.
@@ -46,30 +87,46 @@ export default async function agenda(el, { fonte = "eventos", limite }) {
     return;
   }
 
+  // Ordem cronológica: data e, no mesmo dia, hora (numeric: "7h30" vem antes de "13h10").
   const todos = itens
     .map((item) => ({ ...item, _data: lerData(item.data) }))
-    .sort((a, b) => a._data - b._data || (a.hora || "").localeCompare(b.hora || ""));
+    .sort((a, b) => a._data - b._data || (a.hora || "").localeCompare(b.hora || "", "pt-BR", { numeric: true }));
 
-  // Modo resumo (página inicial): só os próximos N, sem filtros.
-  if (limite) {
-    const proximos = todos.filter((i) => diasAte(i._data) >= 0).slice(0, Number(limite));
-    el.innerHTML = proximos.length
-      ? `<ul class="agenda__lista">${proximos.map((i) => linha(i, cfg)).join("")}</ul>`
-      : `<p class="agenda__meta">${cfg.vazio}</p>`;
-    return;
+  // Os controles são montados uma vez; só a lista é refeita a cada mudança (assim o foco não se perde).
+  el.innerHTML = `
+    <div class="filtros">
+      <div class="filtros__listas">
+        ${cfg.filtros.map((f) => `<label class="filtros__tipo">${f.rotulo}<select></select></label>`).join("")}
+      </div>
+      <label class="filtros__passados"><input type="checkbox"> Mostrar o que já passou</label>
+    </div>
+    <div aria-live="polite"></div>`;
+  const selecoes = [...el.querySelectorAll("select")];
+  const passados = el.querySelector("input");
+  const lista = el.querySelector("[aria-live]");
+
+  // Refaz as opções dos filtros a partir do número `inicio`. A escolha continua valendo se
+  // ainda existir na lista nova; senão, volta para "todos". Lista sem opções fica desligada.
+  function montarOpcoes(inicio) {
+    for (let n = inicio; n < selecoes.length; n++) {
+      const opcoes = cfg.filtros[n].opcoes(selecoes.slice(0, n).map((s) => s.value));
+      const atual = selecoes[n].value;
+      const grupos = new Map();
+      for (const o of opcoes) {
+        const grupo = o.grupo || "";
+        grupos.set(grupo, (grupos.get(grupo) || "") + `<option value="${escapar(o.valor)}">${escapar(o.texto)}</option>`);
+      }
+      selecoes[n].innerHTML = `<option value="">${cfg.filtros[n].todos}</option>` +
+        [...grupos].map(([g, html]) => (g ? `<optgroup label="${escapar(g)}">${html}</optgroup>` : html)).join("");
+      selecoes[n].value = opcoes.some((o) => o.valor === atual) ? atual : "";
+      selecoes[n].disabled = !opcoes.length;
+    }
   }
-
-  const categorias = [...new Set(todos.map(cfg.filtro))].sort();
-  let ativo = "Todos";
-  let mostrarPassados = false;
 
   function desenhar() {
     const visiveis = todos.filter((i) =>
-      (ativo === "Todos" || cfg.filtro(i) === ativo) && (mostrarPassados || diasAte(i._data) >= 0));
-
-    const chips = ["Todos", ...categorias]
-      .map((c) => `<button class="chip" data-filtro="${escapar(c)}" aria-pressed="${c === ativo}">${escapar(c)}</button>`)
-      .join("");
+      cfg.filtros.every((f, n) => !selecoes[n].value || f.passa(i, selecoes[n].value)) &&
+      (passados.checked || diasAte(i._data) >= 0));
 
     // Agrupa por mês mantendo a ordem cronológica.
     const meses = new Map();
@@ -83,21 +140,17 @@ export default async function agenda(el, { fonte = "eventos", limite }) {
         <ul class="agenda__lista">${itens.map((i) => linha(i, cfg)).join("")}</ul>`)
       .join("");
 
-    el.innerHTML = `
-      <div class="chips" role="group" aria-label="Filtrar">${chips}
-        <button class="chip" data-passados aria-pressed="${mostrarPassados}">Mostrar o que já passou</button>
-      </div>
-      ${blocos || `<div class="agenda__vazio">${cfg.vazio}</div>`}`;
+    const aviso = !todos.length && cfg.semDados ? cfg.semDados
+      : selecoes.some((s) => s.value) ? cfg.vazioFiltro : cfg.vazio;
+    lista.innerHTML = blocos || `<div class="agenda__vazio">${aviso}</div>`;
   }
 
-  el.addEventListener("click", (ev) => {
-    const chip = ev.target.closest(".chip");
-    if (!chip) return;
-    if (chip.hasAttribute("data-passados")) mostrarPassados = !mostrarPassados;
-    else ativo = chip.dataset.filtro;
+  el.addEventListener("change", ({ target }) => {
+    const n = selecoes.indexOf(target);
+    if (n >= 0) montarOpcoes(n + 1);
     desenhar();
   });
-
+  montarOpcoes(0);
   desenhar();
 }
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <rect width="1000" height="1000" fill="#d8ecfa"/>
+  <path fill="#7cc4f5" d="M0 800q62-44 125 0t125 0 125 0 125 0 125 0 125 0 125 0 125 0v200H0z"/>
+  <path fill="#1470bf" d="M0 880q62-44 125 0t125 0 125 0 125 0 125 0 125 0 125 0 125 0v120H0z"/>
+  <path stroke="#f5f9fc" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M385 150L235 205Q190 222 168 265L75 440 215 515 265 440V850Q265 870 285 870H715Q735 870 735 850V440L785 515 925 440 832 265Q810 222 765 205L615 150Q500 185 385 150z"/>
+  <path fill="none" stroke="#33404f" stroke-width="9" stroke-linecap="round" d="M376 172Q500 212 624 172M265 440L282 350M735 440L718 350"/>
+  <text x="500" y="330" fill="#f5f9fc" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="58" text-anchor="middle">NAVAL USP</text>
+</svg>
